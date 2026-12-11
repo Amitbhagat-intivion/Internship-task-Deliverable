@@ -1,0 +1,21 @@
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; margin: 0; background: #f5f5f5; color: #222; }
+main { max-width: 1000px; margin: 24px auto; padding: 20px; background: white; }
+nav { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 20px; }
+a { color: #245a9a; }
+.table-box { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+th { background: #eee; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+label { display: block; margin-bottom: 6px; }
+input, select, button { padding: 8px; font: inherit; }
+input, select { width: 100%; border: 1px solid #aaa; border-radius: 4px; }
+button { background: #245a9a; color: white; border: 0; border-radius: 4px; cursor: pointer; }
+.error { color: #b91c1c; font-size: 13px; display: block; margin-top: 4px; }
+.invalid { border: 1px solid #b91c1c; }
+@media (max-width: 600px) { main { margin: 0; padding: 12px; } form { grid-template-columns: 1fr; } }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.user { border: 1px solid #ddd; padding: 12px; overflow-wrap: anywhere; }
+#search, #city { margin-bottom: 12px; }
