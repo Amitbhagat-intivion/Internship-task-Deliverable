@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product details - Haat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="store-header" class="store-header">
+        <div class="header-row">
+            <a class="logo" href="index.html">haat<span>.</span></a>
+            <form class="search" action="products.html" method="get">
+                <input type="search" name="q" placeholder="Search products by name..." aria-label="Search products">
+                <button class="btn" type="submit">Search</button>
+            </form>
+            <div class="user-info">Hello, <span id="user-name">User</span><br><small id="user-email"></small></div>
+            <button type="button" class="outline" id="logout">Log out</button>
+            <a href="cart.html" class="cart-link">Cart (<span id="cart-count">0</span>)</a>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="wishlist.html">Wishlist</a>
+            <a href="orders.html">My orders</a>
+            <a href="cart.html">Cart</a>
+        </nav>
+    </header>
+    <main class="container">
+        <p class="breadcrumb"><a href="index.html">Home</a> / <a href="products.html">Products</a> / <span id="breadcrumb-name">Product</span></p>
+        <p class="panel" id="not-found" hidden>Product not found. <a href="products.html">Browse products</a></p>
+        <div class="detail" id="product-detail">
+            <div class="gallery">
+                <div class="thumbnails" id="thumbnails"></div>
+                <div class="main-image" id="main-image"></div>
+            </div>
+            <div class="detail-info">
+                <p id="brand" class="muted"></p>
+                <h1 id="product-name">Product name</h1>
+                <p class="rating" id="rating"></p>
+                <hr>
+                <h2 id="price"></h2>
+                <p><del id="mrp"></del> <span class="discount" id="discount"></span></p>
+                <p id="description">Product description</p>
+                <p>Category: <span id="category"></span></p>
+                <p>Product ID: <span id="product-id"></span></p>
+                <p>Delivery: 2–4 days · free on ₹999+</p>
+                <p>Returns: 7-day easy return</p>
+            </div>
+            <div class="panel buy-box">
+                <h2 id="buy-price"></h2>
+                <p class="stock" id="stock"></p>
+                <label for="quantity">Quantity</label>
+                <select id="quantity"><option>1</option></select>
+                <button class="btn" id="add-cart" type="button">Add to cart</button>
+                <button class="outline" id="save-wishlist" type="button">♡ Save to wishlist</button>
+                <p id="already-in-cart" class="muted"></p>
+            </div>
+        </div>
+        <section class="reviews" id="reviews-section">
+            <div><h2>Customer reviews</h2><h1 id="review-rating"></h1><p id="review-count" class="muted"></p></div>
+            <div id="reviews"></div>
+        </section>
+    </main>
+    <footer>
+        <h3>haat<span>.</span></h3>
+        <p>Intern assignment · Sample UI · Data stored in your browser</p>
+    </footer>
+    <template id="review-template">
+        <article class="panel review"><strong class="review-name"></strong> <span class="rating"></span><p class="review-text"></p><small class="review-date"></small></article>
+    </template>
+    <div class="toast" id="toast" role="status" hidden><span id="toast-message"></span> <a href="cart.html">View cart</a></div>
+</body>
+</html>

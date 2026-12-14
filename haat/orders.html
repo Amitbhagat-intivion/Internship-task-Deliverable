@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My orders - Haat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="store-header" class="store-header">
+        <div class="header-row">
+            <a class="logo" href="index.html">haat<span>.</span></a>
+            <form class="search" action="products.html" method="get">
+                <input type="search" name="q" placeholder="Search products by name..." aria-label="Search products">
+                <button class="btn" type="submit">Search</button>
+            </form>
+            <div class="user-info">Hello, <span id="user-name">User</span><br><small id="user-email"></small></div>
+            <button type="button" class="outline" id="logout">Log out</button>
+            <a href="cart.html" class="cart-link">Cart (<span id="cart-count">0</span>)</a>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="wishlist.html">Wishlist</a>
+            <a href="orders.html" class="active" aria-current="page">My orders</a>
+            <a href="cart.html">Cart</a>
+        </nav>
+    </header>
+    <main class="container">
+        <h1>My orders</h1>
+        <p class="muted" id="order-count">0 orders · newest first</p>
+        <div id="orders-list"></div>
+        <div class="panel empty" id="empty-orders" hidden>
+            <h2>No orders yet</h2>
+            <p>Your orders will appear here.</p>
+            <a class="btn" href="products.html">Browse products</a>
+        </div>
+    </main>
+    <footer>
+        <h3>haat<span>.</span></h3>
+        <p>Intern assignment · Sample UI · Data stored in your browser</p>
+    </footer>
+    <template id="order-template">
+        <article class="order">
+            <div class="order-header">
+                <div>Order placed<strong class="order-date"></strong></div>
+                <div>Total<strong class="order-total"></strong></div>
+                <div>Status<strong class="stock order-status"></strong></div>
+                <div class="order-number">Order number<strong></strong></div>
+            </div>
+            <div class="order-items"></div>
+        </article>
+    </template>
+    <template id="order-item-template">
+        <div class="cart-item"><img alt="Product"><div class="item-info"><h3 class="product-name"></h3><p class="muted">Qty <span class="quantity"></span> × <span class="unit-price"></span></p></div><strong class="item-total"></strong></div>
+    </template>
+</body>
+</html>

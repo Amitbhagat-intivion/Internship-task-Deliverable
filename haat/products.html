@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Haat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="store-header" class="store-header">
+        <div class="header-row">
+            <a class="logo" href="index.html">haat<span>.</span></a>
+            <form class="search" action="products.html" method="get">
+                <input type="search" name="q" placeholder="Search products by name..." aria-label="Search products">
+                <button class="btn" type="submit">Search</button>
+            </form>
+            <div class="user-info">Hello, <span id="user-name">User</span><br><small id="user-email"></small></div>
+            <button type="button" class="outline" id="logout">Log out</button>
+            <a href="cart.html" class="cart-link">Cart (<span id="cart-count">0</span>)</a>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html" class="active" aria-current="page">Products</a>
+            <a href="wishlist.html">Wishlist</a>
+            <a href="orders.html">My orders</a>
+            <a href="cart.html">Cart</a>
+        </nav>
+    </header>
+    <main class="container">
+        <h1>All products</h1>
+        <p class="muted" id="product-count">Showing 0 products</p>
+        <div class="filters">
+            <div class="chips" id="category-filters">
+                <button class="selected" type="button" data-category="all">All</button>
+                <button type="button" data-category="smartphones">Smartphones</button>
+                <button type="button" data-category="laptops">Laptops</button>
+                <button type="button" data-category="fragrances">Fragrances</button>
+                <button type="button" data-category="beauty">Beauty</button>
+                <button type="button" data-category="watches">Watches</button>
+                <button type="button" data-category="furniture">Furniture</button>
+                <button type="button" data-category="kitchen">Kitchen</button>
+            </div>
+            <div class="sort">
+                <label for="sort">Sort by</label>
+                <select id="sort">
+                    <option value="featured">Featured</option>
+                    <option value="price-asc">Price: Low to high</option>
+                    <option value="price-desc">Price: High to low</option>
+                    <option value="rating">Rating</option>
+                    <option value="name">Name A–Z</option>
+                </select>
+            </div>
+        </div>
+        <div class="product-grid" id="product-grid"></div>
+        <p id="no-products" class="panel" hidden>No products found.</p>
+        <div class="pagination" id="pagination"></div>
+    </main>
+    <footer>
+        <h3>haat<span>.</span></h3>
+        <p>Intern assignment · Sample UI · Data stored in your browser</p>
+    </footer>
+    <template id="product-template">
+        <article class="product-card">
+            <div class="product-image">
+                <a class="product-link" href="product.html"><img alt="Product"></a>
+                <button type="button" class="heart" aria-label="Toggle wishlist">♡</button>
+            </div>
+            <p class="category muted"></p>
+            <h3 class="product-name"></h3>
+            <p class="description muted"></p>
+            <p class="rating"></p>
+            <p><strong class="price"></strong> <del class="mrp"></del> <span class="discount"></span></p>
+            <p class="stock"></p>
+            <button type="button" class="btn add-cart">Add to cart</button>
+            <div class="stepper" hidden>
+                <button type="button" class="minus" aria-label="Decrease quantity">−</button>
+                <span class="quantity">1 in cart</span>
+                <button type="button" class="plus" aria-label="Increase quantity">+</button>
+            </div>
+        </article>
+    </template>
+    <div class="toast" id="toast" role="status" hidden><span id="toast-message"></span> <a href="cart.html">View cart</a></div>
+</body>
+</html>
