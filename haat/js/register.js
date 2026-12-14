@@ -1,3 +1,14 @@
+import { getUsers, saveUsers } from "./storage.js";
+import { hashPassword, redirectIfLoggedIn } from "./auth.js";
+
+redirectIfLoggedIn();
+
+window.addEventListener("pageshow", function (event) {
+    if (event.persisted) {
+        redirectIfLoggedIn();
+    }
+});
+
 
 // Select HTML elements
 
@@ -16,13 +27,15 @@ const confirmError = document.getElementById("confirm-error");
 const showPassword = document.getElementById("show-password");
 const registerSuccess = document.getElementById("register-success");
 
-const registerButton = document.querySelector(".login-btn");
+const registerButton = form.querySelector(".login-btn") ||
+                       form.querySelector('button[type="submit"]');
 
 
 // Regex patterns
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const passwordPattern = /^(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*]).{8,}$/;
+
+const passwordPattern = /^(?=.*[A-Z])(?=.*[0-9])(?=.*[\p{P}\p{S}]).{8,}$/u;
 
 
 // Name validation
@@ -54,15 +67,21 @@ function validateName() {
 
 function validateEmail() {
 
-    const users = JSON.parse(localStorage.getItem("haat_users")) || [];
-
     const enteredEmail = email.value.trim().toLowerCase();
 
-    const emailExists = users.some(function (user) {
+    let emailExists = false;
 
-        return user.email.toLowerCase() === enteredEmail;
-
-    });
+    try {
+        const users = getUsers();
+        emailExists = users.some(function (user) {
+            return user.email.toLowerCase() === enteredEmail;
+        });
+    } catch (error) {
+        emailError.textContent = "Could not read saved users. Please check browser storage.";
+        emailError.hidden = false;
+        email.classList.add("invalid");
+        return false;
+    }
 
     if (enteredEmail === "") {
 
@@ -116,6 +135,7 @@ function validatePassword() {
     } else if (!passwordPattern.test(password.value)) {
 
         passwordError.textContent = "Password must contain at least 8 characters, an uppercase letter, a number and a symbol";
+
         passwordError.hidden = false;
         password.parentElement.classList.add("invalid");
 
@@ -167,31 +187,7 @@ function validateConfirmPassword() {
 }
 
 
-// Password hashing
-
-async function hashPassword(pass) {
-
-    const encoder = new TextEncoder();
-
-    const data = encoder.encode(pass);
-
-    const hashBuffer = await crypto.subtle.digest("SHA-256", data);
-
-    const hashArray = Array.from(new Uint8Array(hashBuffer));
-
-    const hashHex = hashArray.map(function (byte) {
-
-        return byte.toString(16).padStart(2, "0");
-
-    }).join("");
-
-    return hashHex;
-
-}
-
-
-// Form submit event
-
+// Form submission
 
 form.addEventListener("submit", async function (e) {
 
@@ -201,62 +197,110 @@ form.addEventListener("submit", async function (e) {
         return;
     }
 
-    const nameValid = validateName();
-    const emailValid = validateEmail();
-    const passwordValid = validatePassword();
-    const confirmValid = validateConfirmPassword();
+    registerSuccess.hidden = true;
 
-    if (nameValid && emailValid && passwordValid && confirmValid) {
+    try {
 
-        registerButton.disabled = true;
+        const nameValid = validateName();
+        const emailValid = validateEmail();
+        const passwordValid = validatePassword();
+        const confirmValid = validateConfirmPassword();
 
-        try {
+        if (nameValid && emailValid && passwordValid && confirmValid) {
+
+            registerButton.disabled = true;
 
             const name = nameInput.value.trim();
             const enteredEmail = email.value.trim().toLowerCase();
 
             const hashedPassword = await hashPassword(password.value);
 
+
+            // Create new user object
+
             const newUser = {
+
                 id: crypto.randomUUID(),
                 name: name,
                 email: enteredEmail,
                 passwordHash: hashedPassword
+
             };
 
-            // Retrieve existing users
-            const users = JSON.parse(localStorage.getItem("haat_users")) || [];
 
-            // Add new user
+            // Get existing users
+
+            const users = getUsers();
+
+
+            // Check duplicate email again
+
+            const emailExists = users.some(function (user) {
+
+                return user.email.toLowerCase() === enteredEmail;
+
+            });
+
+            if (emailExists) {
+
+                emailError.textContent = "An account with this email already exists";
+                emailError.hidden = false;
+                email.classList.add("invalid");
+
+                registerButton.disabled = false;
+
+                return;
+
+            }
+
+
+            // Add and save new user
+
             users.push(newUser);
 
-            // Save users
-            localStorage.setItem("haat_users", JSON.stringify(users));
+            saveUsers(users);
+
 
             // Show success message
+
+            registerSuccess.classList.remove("error");
+            registerSuccess.classList.add("success");
+
             registerSuccess.textContent = "Account created successfully! Redirecting to login...";
+
             registerSuccess.hidden = false;
 
+
             // Reset form
+
             form.reset();
 
             password.type = "password";
             showPassword.textContent = "Show";
 
-            // Redirect to login
+
+            // Redirect to login page
+
             setTimeout(function () {
 
-                window.location.href = "login.html";
+                window.location.replace("login.html");
 
             }, 2000);
 
-        } catch (error) {
-
-            console.log("Registration failed", error);
-
-            registerButton.disabled = false;
-
         }
+
+    } catch (error) {
+
+        console.log("Registration failed", error);
+
+        registerSuccess.classList.remove("success");
+        registerSuccess.classList.add("error");
+
+        registerSuccess.textContent = "Registration failed. Please try again.";
+
+        registerSuccess.hidden = false;
+
+        registerButton.disabled = false;
 
     }
 
@@ -269,7 +313,12 @@ nameInput.addEventListener("blur", validateName);
 
 email.addEventListener("blur", validateEmail);
 
-password.addEventListener("blur", validatePassword);
+password.addEventListener("blur", function () {
+    validatePassword();
+    if (confirmPassword.value !== "") {
+        validateConfirmPassword();
+    }
+});
 
 confirmPassword.addEventListener("blur", validateConfirmPassword);
 
@@ -291,13 +340,3 @@ showPassword.addEventListener("click", function () {
     }
 
 });
-
-
-// Retrieve
-const users = JSON.parse(localStorage.getItem("haat_users")) || [];
-
-// Modify
-users.push(newUser);
-
-// Save
-localStorage.setItem("haat_users", JSON.stringify(users));

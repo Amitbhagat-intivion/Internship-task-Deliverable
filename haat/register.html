@@ -20,22 +20,22 @@
             <h2>Create account</h2>
             <p class="subtitle">Your account is saved in this browser.</p>
 
-            <p class="success" id="register-success" hidden></p>
+            <p class="success" id="register-success" role="status" hidden></p>
 
             <form id="register-form" novalidate>
 
                 <label for="name">Full name</label>
-                <input type="text" id="name" required>
+                <input type="text" id="name" autocomplete="name" required>
                 <p class="error-text" id="name-error" hidden></p>
 
                 <label for="email">Email address</label>
-                <input type="email" id="email" required>
+                <input type="email" id="email" autocomplete="email" required>
                 <p class="error-text" id="email-error" hidden></p>
 
                 <label for="password">Password</label>
 
                 <div class="password-box">
-                    <input type="password" id="password" required>
+                    <input type="password" id="password" autocomplete="new-password" required>
                     <button type="button" class="show" id="show-password">
                         Show
                     </button>
@@ -49,7 +49,7 @@
                 <p class="error-text" id="password-error" hidden></p>
 
                 <label for="confirm-password">Confirm password</label>
-                <input type="password" id="confirm-password" required>
+                <input type="password" id="confirm-password" autocomplete="new-password" required>
                 <p class="error-text" id="confirm-error" hidden></p>
 
                 <button class="login-btn" type="submit">
@@ -73,6 +73,5 @@
     </footer>
 
     <script type="module" src="js/register.js"></script>
-
 </body>
 </html>
