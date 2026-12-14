@@ -51,7 +51,17 @@ function validateName() {
 
 function validateEmail() {
 
-    if (email.value.trim() === "") {
+    const users = JSON.parse(localStorage.getItem("haat_users")) || [];
+
+    const enteredEmail = email.value.trim().toLowerCase();
+
+    const emailExists = users.some(function (user) {
+
+        return user.email.toLowerCase() === enteredEmail;
+
+    });
+
+    if (enteredEmail === "") {
 
         emailError.textContent = "Email is required";
         emailError.hidden = false;
@@ -59,9 +69,17 @@ function validateEmail() {
 
         return false;
 
-    } else if (!emailPattern.test(email.value.trim())) {
+    } else if (!emailPattern.test(enteredEmail)) {
 
         emailError.textContent = "Email is not valid";
+        emailError.hidden = false;
+        email.classList.add("invalid");
+
+        return false;
+
+    } else if (emailExists) {
+
+        emailError.textContent = "An account with this email already exists";
         emailError.hidden = false;
         email.classList.add("invalid");
 
