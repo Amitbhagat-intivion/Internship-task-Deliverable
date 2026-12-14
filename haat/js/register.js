@@ -14,6 +14,9 @@ const passwordError = document.getElementById("password-error");
 const confirmError = document.getElementById("confirm-error");
 
 const showPassword = document.getElementById("show-password");
+const registerSuccess = document.getElementById("register-success");
+
+const registerButton = document.querySelector(".login-btn");
 
 
 // Regex patterns
@@ -164,11 +167,39 @@ function validateConfirmPassword() {
 }
 
 
+// Password hashing
+
+async function hashPassword(pass) {
+
+    const encoder = new TextEncoder();
+
+    const data = encoder.encode(pass);
+
+    const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+
+    const hashHex = hashArray.map(function (byte) {
+
+        return byte.toString(16).padStart(2, "0");
+
+    }).join("");
+
+    return hashHex;
+
+}
+
+
 // Form submit event
 
-form.addEventListener("submit", function (e) {
+
+form.addEventListener("submit", async function (e) {
 
     e.preventDefault();
+
+    if (registerButton.disabled) {
+        return;
+    }
 
     const nameValid = validateName();
     const emailValid = validateEmail();
@@ -177,7 +208,55 @@ form.addEventListener("submit", function (e) {
 
     if (nameValid && emailValid && passwordValid && confirmValid) {
 
-        console.log("All fields are valid");
+        registerButton.disabled = true;
+
+        try {
+
+            const name = nameInput.value.trim();
+            const enteredEmail = email.value.trim().toLowerCase();
+
+            const hashedPassword = await hashPassword(password.value);
+
+            const newUser = {
+                id: crypto.randomUUID(),
+                name: name,
+                email: enteredEmail,
+                passwordHash: hashedPassword
+            };
+
+            // Retrieve existing users
+            const users = JSON.parse(localStorage.getItem("haat_users")) || [];
+
+            // Add new user
+            users.push(newUser);
+
+            // Save users
+            localStorage.setItem("haat_users", JSON.stringify(users));
+
+            // Show success message
+            registerSuccess.textContent = "Account created successfully! Redirecting to login...";
+            registerSuccess.hidden = false;
+
+            // Reset form
+            form.reset();
+
+            password.type = "password";
+            showPassword.textContent = "Show";
+
+            // Redirect to login
+            setTimeout(function () {
+
+                window.location.href = "login.html";
+
+            }, 2000);
+
+        } catch (error) {
+
+            console.log("Registration failed", error);
+
+            registerButton.disabled = false;
+
+        }
 
     }
 
@@ -212,3 +291,13 @@ showPassword.addEventListener("click", function () {
     }
 
 });
+
+
+// Retrieve
+const users = JSON.parse(localStorage.getItem("haat_users")) || [];
+
+// Modify
+users.push(newUser);
+
+// Save
+localStorage.setItem("haat_users", JSON.stringify(users));
