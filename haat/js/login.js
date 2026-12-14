@@ -1,12 +1,24 @@
+
 import { getUsers } from "./storage.js";
-import { hashPassword, setSession, redirectIfLoggedIn } from "./auth.js";
+
+import {
+    hashPassword,
+    setSession,
+    redirectIfLoggedIn,
+    getRedirectPage
+} from "./auth.js";
+
 
 redirectIfLoggedIn();
 
 window.addEventListener("pageshow", function (event) {
+
     if (event.persisted) {
+
         redirectIfLoggedIn();
+
     }
+
 });
 
 
@@ -57,12 +69,7 @@ form.addEventListener("submit", async function (e) {
 
     try {
 
-        // Get registered users
-
         const users = getUsers();
-
-
-        // Find user by email
 
         const user = users.find(function (user) {
 
@@ -71,7 +78,7 @@ form.addEventListener("submit", async function (e) {
         });
 
 
-        // Check if user exists
+        // Check user
 
         if (!user) {
 
@@ -100,10 +107,16 @@ form.addEventListener("submit", async function (e) {
         }
 
 
-        // Create session and open Home
+        // Create session
 
         setSession(user);
-        window.location.replace("index.html");
+
+
+        // Redirect to originally requested page
+
+        const redirectPage = getRedirectPage();
+
+        window.location.replace(redirectPage);
 
 
     } catch (error) {

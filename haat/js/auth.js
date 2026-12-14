@@ -1,3 +1,4 @@
+
 export async function hashPassword(pass) {
 
     const encoder = new TextEncoder();
@@ -39,17 +40,27 @@ export function setSession(user) {
 export function getSession() {
 
     try {
-        const session = JSON.parse(sessionStorage.getItem("haat_session"));
 
-        if (session && typeof session.id === "string" && session.id &&
-            typeof session.name === "string" && typeof session.email === "string") {
+        const session = JSON.parse(
+            sessionStorage.getItem("haat_session")
+        );
+
+        if (session && typeof session.id === "string" &&
+            session.id && typeof session.name === "string" &&
+            typeof session.email === "string") {
+
             return session;
+
         }
+
     } catch (error) {
+
         console.log("Invalid session", error);
+
     }
 
     clearSession();
+
     return null;
 
 }
@@ -72,13 +83,57 @@ export function protectPage() {
 
     if (!session) {
 
-        window.location.replace("login.html");
+        const page = window.location.pathname.split("/").pop();
+
+        const requestedPage = page + window.location.search +
+                              window.location.hash;
+
+        const loginPage = "login.html?next=" +
+                          encodeURIComponent(requestedPage);
+
+        window.location.replace(loginPage);
 
         return null;
 
     }
 
     return session;
+
+}
+
+
+// Get safe redirect page after login
+
+export function getRedirectPage() {
+
+    const params = new URLSearchParams(window.location.search);
+
+    const nextPage = params.get("next");
+
+    const allowedPages = [
+        "index.html",
+        "products.html",
+        "product.html",
+        "cart.html",
+        "wishlist.html",
+        "orders.html"
+    ];
+
+    if (!nextPage) {
+
+        return "index.html";
+
+    }
+
+    const page = nextPage.split(/[?#]/)[0];
+
+    if (allowedPages.includes(page)) {
+
+        return nextPage;
+
+    }
+
+    return "index.html";
 
 }
 
