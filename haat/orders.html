@@ -7,27 +7,10 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body hidden>
-    <header id="store-header" class="store-header">
-        <div class="header-row">
-            <a class="logo" href="index.html">haat<span>.</span></a>
-            <form class="search" action="products.html" method="get">
-                <input type="search" name="q" placeholder="Search products by name..." aria-label="Search products">
-                <button class="btn" type="submit">Search</button>
-            </form>
-            <div class="user-info">Hello, <span id="user-name">User</span><br><small id="user-email"></small></div>
-            <button type="button" class="outline" id="logout">Log out</button>
-            <a href="cart.html" class="cart-link">Cart (<span id="cart-count">0</span>)</a>
-        </div>
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="products.html">Products</a>
-            <a href="wishlist.html">Wishlist</a>
-            <a href="orders.html" class="active" aria-current="page">My orders</a>
-            <a href="cart.html">Cart</a>
-        </nav>
-    </header>
+    <header id="store-header" class="store-header"></header>
     <main class="container">
         <h1>My orders</h1>
+        <p class="success" id="order-confirmation" role="status" hidden></p>
         <p class="muted" id="order-count">0 orders · newest first</p>
         <div id="orders-list"></div>
         <div class="panel empty" id="empty-orders" hidden>
@@ -46,6 +29,7 @@
                 <div>Order placed<strong class="order-date"></strong></div>
                 <div>Total<strong class="order-total"></strong></div>
                 <div>Status<strong class="stock order-status"></strong></div>
+                <div>Coupon<strong class="order-coupon"></strong></div>
                 <div class="order-number">Order number<strong></strong></div>
             </div>
             <div class="order-items"></div>

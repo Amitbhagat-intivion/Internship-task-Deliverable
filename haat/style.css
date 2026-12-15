@@ -771,3 +771,30 @@ dialog p {
     flex-wrap: wrap;
   }
 }
+.half-star {
+    background: linear-gradient(
+        to right,
+        #d88b24 50%,
+        #cccccc 50%
+    );
+
+    background-clip: text;
+    color: transparent;
+}
+/* Keep keyboard focus visible and the layout usable on small screens. */
+:focus-visible {
+  outline: 3px solid #d88b24;
+  outline-offset: 2px;
+}
+.product-card, .categories a, .heart { transition: border-color 0.2s, background 0.2s; }
+.product-card:hover, .categories a:hover { border-color: #b5c9bc; }
+.thumbnails img { width: 100%; height: 55px; object-fit: contain; }
+.main-image { min-width: 0; }
+.main-image img { max-width: 100%; }
+.stock-message { font-size: 12px; color: #b53b32; }
+@media (max-width: 400px) {
+  .hero-images img { width: 85px; height: 85px; }
+  .categories img { max-width: 100%; height: 60px; }
+  .product-card .description { overflow-wrap: anywhere; }
+  .cart-item .item-info { min-width: 155px; }
+}

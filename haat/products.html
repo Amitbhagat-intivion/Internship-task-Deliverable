@@ -7,25 +7,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body hidden>
-    <header id="store-header" class="store-header">
-        <div class="header-row">
-            <a class="logo" href="index.html">haat<span>.</span></a>
-            <form class="search" action="products.html" method="get">
-                <input type="search" name="q" placeholder="Search products by name..." aria-label="Search products">
-                <button class="btn" type="submit">Search</button>
-            </form>
-            <div class="user-info">Hello, <span id="user-name">User</span><br><small id="user-email"></small></div>
-            <button type="button" class="outline" id="logout">Log out</button>
-            <a href="cart.html" class="cart-link">Cart (<span id="cart-count">0</span>)</a>
-        </div>
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="products.html" class="active" aria-current="page">Products</a>
-            <a href="wishlist.html">Wishlist</a>
-            <a href="orders.html">My orders</a>
-            <a href="cart.html">Cart</a>
-        </nav>
-    </header>
+    <header id="store-header" class="store-header"></header>
     <main class="container">
         <h1>All products</h1>
         <p class="muted" id="product-count">Showing 0 products</p>
@@ -36,9 +18,8 @@
                 <button type="button" data-category="laptops">Laptops</button>
                 <button type="button" data-category="fragrances">Fragrances</button>
                 <button type="button" data-category="beauty">Beauty</button>
-                <button type="button" data-category="watches">Watches</button>
-                <button type="button" data-category="furniture">Furniture</button>
-                <button type="button" data-category="kitchen">Kitchen</button>
+                <button type="button" data-category="mens-watches">Watches</button>
+                <button type="button" data-category="kitchen-accessories">Kitchen</button>
             </div>
             <div class="sort">
                 <label for="sort">Sort by</label>

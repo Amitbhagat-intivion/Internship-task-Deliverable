@@ -25,17 +25,17 @@
             <form id="register-form" novalidate>
 
                 <label for="name">Full name</label>
-                <input type="text" id="name" autocomplete="name" required>
-                <p class="error-text" id="name-error" hidden></p>
+                <input type="text" id="name" aria-describedby="name-error" autocomplete="name" required>
+                <p class="error-text" id="name-error" role="alert" hidden></p>
 
                 <label for="email">Email address</label>
-                <input type="email" id="email" autocomplete="email" required>
-                <p class="error-text" id="email-error" hidden></p>
+                <input type="email" id="email" aria-describedby="email-error" autocomplete="email" required>
+                <p class="error-text" id="email-error" role="alert" hidden></p>
 
                 <label for="password">Password</label>
 
                 <div class="password-box">
-                    <input type="password" id="password" autocomplete="new-password" required>
+                    <input type="password" id="password" aria-describedby="password-error" autocomplete="new-password" required>
                     <button type="button" class="show" id="show-password">
                         Show
                     </button>
@@ -46,11 +46,11 @@
                     a number and a symbol.
                 </p>
 
-                <p class="error-text" id="password-error" hidden></p>
+                <p class="error-text" id="password-error" role="alert" hidden></p>
 
                 <label for="confirm-password">Confirm password</label>
-                <input type="password" id="confirm-password" autocomplete="new-password" required>
-                <p class="error-text" id="confirm-error" hidden></p>
+                <input type="password" id="confirm-password" aria-describedby="confirm-error" autocomplete="new-password" required>
+                <p class="error-text" id="confirm-error" role="alert" hidden></p>
 
                 <button class="login-btn" type="submit">
                     Create account

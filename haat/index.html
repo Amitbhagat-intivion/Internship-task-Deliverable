@@ -1,68 +1,100 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Home - Haat</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body hidden>
-<header id="store-header" class="store-header"></header>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body hidden>
+    <header id="store-header" class="store-header"></header>
     <main>
-        <section class="hero">
-            <div>
-                <h1>Good evening, <span id="greeting-name">User</span>.<br>Pick up where you left off.</h1>
-                <p>Orders of ₹999 or more ship free.</p>
-                <a class="btn" href="cart.html">Go to cart</a>
-                <a class="outline" href="products.html">Browse products</a>
-            </div>
-            <div class="hero-images" id="hero-images"></div>
-        </section>
-        <div class="container">
-            <section class="stats">
-                <div class="panel"><h3 id="items-count">0</h3><p>Items in cart</p></div>
-                <div class="panel"><h3 id="cart-total">₹0</h3><p>Cart total after coupon</p></div>
-                <div class="panel"><h3 id="wishlist-count">0</h3><p>Saved in wishlist</p></div>
-                <div class="panel"><h3 id="orders-count">0</h3><p>Orders placed</p></div>
-            </section>
-            <div class="section-title"><h2>Shop by category</h2><a href="products.html">See all products</a></div>
-            <div class="categories" id="categories">
-                <a href="products.html?category=smartphones">Smartphones</a>
-                <a href="products.html?category=laptops">Laptops</a>
-                <a href="products.html?category=fragrances">Fragrances</a>
-                <a href="products.html?category=beauty">Beauty</a>
-                <a href="products.html?category=watches">Watches</a>
-                <a href="products.html?category=kitchen">Kitchen</a>
-            </div>
-            <div class="section-title"><h2>Top rated this week</h2><a href="products.html?sort=rating">See more</a></div>
-            <div class="product-grid" id="top-products"></div>
+      <section class="hero">
+        <div>
+          <h1>
+            <span id="greeting-time">Good evening</span>,
+            <span id="greeting-name">User</span>.<br />
+            Pick up where you left off.
+          </h1>
+          <p>Orders of ₹999 or more ship free.</p>
+          <a class="btn" href="cart.html">Go to cart</a>
+          <a class="outline" href="products.html">Browse products</a>
         </div>
+        <div class="hero-images" id="hero-images"></div>
+      </section>
+      <div class="container">
+        <section class="stats">
+          <div class="panel">
+            <h3 id="items-count">0</h3>
+            <p>Items in cart</p>
+          </div>
+          <div class="panel">
+            <h3 id="cart-total">₹0</h3>
+           <p>Cart total after coupon</p></div>
+          <div class="panel">
+            <h3 id="wishlist-count">0</h3>
+            <p>Saved in wishlist</p>
+          </div>
+          <div class="panel">
+            <h3 id="orders-count">0</h3>
+            <p>Orders placed</p>
+          </div>
+        </section>
+        <div class="section-title">
+          <h2>Shop by category</h2>
+          <a href="products.html">See all products</a>
+        </div>
+        <div class="categories" id="categories">
+          <a href="products.html?category=smartphones">Smartphones</a>
+          <a href="products.html?category=laptops">Laptops</a>
+          <a href="products.html?category=fragrances">Fragrances</a>
+          <a href="products.html?category=beauty">Beauty</a>
+          <a href="products.html?category=watches">Watches</a>
+          <a href="products.html?category=kitchen">Kitchen</a>
+        </div>
+        <div class="section-title">
+          <h2>Top rated this week</h2>
+          <a href="products.html?sort=rating">See more</a>
+        </div>
+        <div class="product-grid" id="top-products"></div>
+      </div>
     </main>
     <footer>
-        <h3>haat<span>.</span></h3>
-        <p>Intern assignment · Sample UI · Data stored in your browser</p>
+      <h3>haat<span>.</span></h3>
+      <p>Intern assignment · Sample UI · Data stored in your browser</p>
     </footer>
     <template id="product-template">
-        <article class="product-card">
-            <div class="product-image">
-                <a class="product-link" href="product.html"><img alt="Product"></a>
-                <button type="button" class="heart" aria-label="Toggle wishlist">♡</button>
-            </div>
-            <p class="category muted"></p>
-            <h3 class="product-name"></h3>
-            <p class="description muted"></p>
-            <p class="rating"></p>
-            <p><strong class="price"></strong> <del class="mrp"></del> <span class="discount"></span></p>
-            <p class="stock"></p>
-            <button type="button" class="btn add-cart">Add to cart</button>
-            <div class="stepper" hidden>
-                <button type="button" class="minus" aria-label="Decrease quantity">−</button>
-                <span class="quantity">1 in cart</span>
-                <button type="button" class="plus" aria-label="Increase quantity">+</button>
-            </div>
-        </article>
+      <article class="product-card">
+        <div class="product-image">
+          <a class="product-link" href="product.html"><img alt="Product" /></a>
+          <button type="button" class="heart" aria-label="Toggle wishlist">
+            ♡
+          </button>
+        </div>
+        <p class="category muted"></p>
+        <h3 class="product-name"></h3>
+        <p class="description muted"></p>
+        <p class="rating"></p>
+        <p>
+          <strong class="price"></strong> <del class="mrp"></del>
+          <span class="discount"></span>
+        </p>
+        <p class="stock"></p>
+        <button type="button" class="btn add-cart">Add to cart</button>
+        <div class="stepper" hidden>
+          <button type="button" class="minus" aria-label="Decrease quantity">
+            −
+          </button>
+          <span class="quantity">1 in cart</span>
+          <button type="button" class="plus" aria-label="Increase quantity">
+            +
+          </button>
+        </div>
+      </article>
     </template>
-    <div class="toast" id="toast" role="status" hidden><span id="toast-message"></span> <a href="cart.html">View cart</a></div>
-    <script type="module" src="js/guard.js"></script>
+    <div class="toast" id="toast" role="status" hidden>
+      <span id="toast-message"></span> <a href="cart.html">View cart</a>
+    </div>
+    <script type="module" src="js/guard.js"></script>   
 </body>
 </html>
