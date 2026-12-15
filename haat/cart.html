@@ -15,6 +15,7 @@
             <p>Items you add to your cart show up here. Find something you like and select Add to cart.</p>
             <a class="btn" href="products.html">Browse products</a>
         </div>
+        <!-- An empty cart hides the item list and order summary together. -->
         <div class="cart-layout" id="cart-layout">
             <section class="panel cart-list">
                 <div class="line"><span id="item-count">0 items</span><span>Item total</span></div>
@@ -43,6 +44,7 @@
         <h3>haat<span>.</span></h3>
         <p>Intern assignment · Sample UI · Data stored in your browser</p>
     </footer>
+    <!-- Each cart row shows one product, its quantity and the total for all its units. -->
     <template id="cart-item-template">
         <article class="cart-item">
             <img alt="Product">
@@ -59,6 +61,7 @@
             <strong class="item-total"></strong>
         </article>
     </template>
+    <!-- The cart reuses this dialog for clearing all items or decreasing the last unit to zero. -->
     <dialog id="confirm-dialog">
         <h2 id="dialog-title">Clear your cart?</h2>
         <p id="dialog-message">This removes all items from your cart. You can't undo this.</p>

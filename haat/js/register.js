@@ -4,6 +4,7 @@ import { hashPassword, redirectIfLoggedIn, getRedirectPage } from "./auth.js";
 redirectIfLoggedIn();
 window.addEventListener("pageshow", redirectIfLoggedIn);
 
+// Carry the original destination through registration and the following sign-in.
 const redirect = getRedirectPage();
 const loginPage = redirect === "index.html" ? "login.html" :
     "login.html?redirect=" + encodeURIComponent(redirect);
@@ -21,7 +22,7 @@ const registerButton = form.querySelector(".login-btn");
 const MIN_PASSWORD_LENGTH = 8;
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Show an inline error. An empty message means the field is valid.
+// Keep the error message, field styling and screen reader state in sync.
 function fieldError(input, errorId, message) {
     const error = document.getElementById(errorId);
     error.textContent = message;
@@ -37,6 +38,7 @@ function validateName() {
     return fieldError(nameInput, "name-error", message);
 }
 
+// Ignore surrounding spaces and letter case when checking for an existing account.
 function validateEmail() {
     const value = email.value.trim().toLowerCase();
     let message = "";
@@ -54,6 +56,7 @@ function validateEmail() {
     return fieldError(email, "email-error", message);
 }
 
+// Accept both punctuation and Unicode symbols for the special character requirement.
 function validatePassword() {
     const value = password.value;
     let message = "";
@@ -72,6 +75,7 @@ function validateConfirmPassword() {
     return fieldError(confirmPassword, "confirm-error", message);
 }
 
+// Validate each field on exit and recheck the confirmation if the password changed.
 nameInput.addEventListener("blur", validateName);
 email.addEventListener("blur", validateEmail);
 password.addEventListener("blur", function () {
@@ -84,12 +88,14 @@ form.addEventListener("submit", async function (event) {
     event.preventDefault();
     if (registerButton.disabled) return;
     success.hidden = true;
+    // Run every check so the user can see all errors in one submission.
     const nameValid = validateName();
     const emailValid = validateEmail();
     const passwordValid = validatePassword();
     const confirmValid = validateConfirmPassword();
     if (!nameValid || !emailValid || !passwordValid || !confirmValid) return;
 
+    // Block repeat submissions while hashing the password and saving the new account.
     registerButton.disabled = true;
     try {
         const name = nameInput.value.trim();

@@ -1,3 +1,4 @@
+// These sample leads include repeated sources and statuses for the grouping exercises.
 export const leads = [
     {
         "id": 1,

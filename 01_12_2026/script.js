@@ -1,6 +1,7 @@
 import { leads } from './data.js';
 import * as utils from './utils.js';
 
+// Run each helper on the same set of leads so the results are easy to compare.
 const results = {
     groupBySource: utils.groupBySource(leads),
     countByStatus: utils.countByStatus(leads),
@@ -14,5 +15,6 @@ const results = {
     countBySource: utils.countBySource(leads, 'Website')
 };
 
+// Keep the object available in the console and display formatted JSON on the page.
 console.log(results);
 document.getElementById('output').textContent = JSON.stringify(results, null, 2);

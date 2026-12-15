@@ -12,6 +12,7 @@
         <h1>All products</h1>
         <p class="muted" id="product-count">Showing 0 products</p>
         <div class="filters">
+            <!-- Use catalogue keys for filtering so labels like Watches can stay short. -->
             <div class="chips" id="category-filters">
                 <button class="selected" type="button" data-category="all">All</button>
                 <button type="button" data-category="smartphones">Smartphones</button>
@@ -32,6 +33,7 @@
                 </select>
             </div>
         </div>
+        <!-- The product list updates the grid, empty message and page buttons together. -->
         <div class="product-grid" id="product-grid"></div>
         <p id="no-products" class="panel" hidden>No products found.</p>
         <div class="pagination" id="pagination"></div>
@@ -40,6 +42,7 @@
         <h3>haat<span>.</span></h3>
         <p>Intern assignment · Sample UI · Data stored in your browser</p>
     </footer>
+    <!-- Cards switch from Add to cart to quantity controls once the product is in the cart. -->
     <template id="product-template">
         <article class="product-card">
             <div class="product-image">

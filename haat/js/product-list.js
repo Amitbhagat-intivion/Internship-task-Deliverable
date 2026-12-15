@@ -10,7 +10,7 @@ const pagination = document.getElementById("pagination");
 const searchForm = document.querySelector(".search");
 const searchInput = searchForm.querySelector("input");
 
-// Change this number to change products shown per page.
+// PAGE_SIZE counts products per page and SEARCH_DELAY is the typing pause in milliseconds.
 const PAGE_SIZE = 12;
 const SEARCH_DELAY = 300;
 let search = "";
@@ -19,6 +19,7 @@ let sort = "featured";
 let page = 1;
 let searchTimer;
 
+// Restore the view from a link, falling back to defaults for unknown filters.
 function readURL() {
     const params = new URLSearchParams(window.location.search);
     search = params.get("q") || "";
@@ -31,6 +32,7 @@ function readURL() {
     sortInput.value = sort;
 }
 
+// Omit defaults from the URL. Replace the initial entry and keep later changes in history.
 function saveURL(replace = false) {
     const params = new URLSearchParams();
     if (search) params.set("q", search);
@@ -42,6 +44,7 @@ function saveURL(replace = false) {
     else history.pushState(null, "", url);
 }
 
+// Match both name and category, then sort the matches without changing catalogue order.
 function getFilteredProducts() {
     const items = products.filter(function (product) {
         const nameMatches = product.name.toLowerCase().includes(search.toLowerCase());
@@ -57,6 +60,7 @@ function getFilteredProducts() {
 
 function renderProducts() {
     const items = getFilteredProducts();
+    // A link may request a page beyond the results. Use the last available page instead.
     const totalPages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
     page = Math.min(page, totalPages);
     const start = (page - 1) * PAGE_SIZE;
@@ -74,6 +78,7 @@ function renderProducts() {
         button.classList.toggle("selected", selected);
         button.setAttribute("aria-pressed", String(selected));
     });
+    // Rebuild page buttons only for results that span multiple pages.
     pagination.innerHTML = "";
     for (let i = 1; i <= totalPages && totalPages > 1; i++) {
         const button = document.createElement("button");
@@ -88,6 +93,7 @@ function renderProducts() {
     }
 }
 
+// Start at page one when the search term changes and ignore duplicate submissions.
 function applySearch() {
     clearTimeout(searchTimer);
     const value = searchInput.value.trim();
@@ -98,6 +104,7 @@ function applySearch() {
     saveURL();
 }
 
+// Wait for a pause in typing, but apply the search immediately on form submission.
 searchInput.addEventListener("input", function () {
     clearTimeout(searchTimer);
     searchTimer = setTimeout(applySearch, SEARCH_DELAY);
@@ -106,6 +113,7 @@ searchForm.addEventListener("submit", function (event) {
     event.preventDefault();
     applySearch();
 });
+// Include any pending search text when the category or sort order changes.
 categoryFilters.addEventListener("click", function (event) {
     const button = event.target.closest("button[data-category]");
     if (!button) return;
@@ -130,9 +138,11 @@ pagination.addEventListener("click", function (event) {
     page = Number(button.dataset.page);
     renderProducts();
     saveURL();
+    // Rendering replaced the clicked button, so focus its new counterpart.
     const current = pagination.querySelector(".selected");
     if (current) current.focus();
 });
+// Back and Forward restore the URL's filters without adding another history entry.
 window.addEventListener("popstate", function () {
     clearTimeout(searchTimer);
     readURL();

@@ -2,6 +2,7 @@ import { getSession } from "./auth.js";
 import { getOrders } from "./storage.js";
 import { money, setText, onStoreChange } from "./ui.js";
 
+// Show this user's purchases in date order, with the most recent order first.
 function renderOrders() {
     const user = getSession();
     if (!user) return;
@@ -12,10 +13,12 @@ function renderOrders() {
     list.innerHTML = "";
     setText("order-count", orders.length + " orders · newest first");
     document.getElementById("empty-orders").hidden = orders.length !== 0;
+    // Show a confirmation only if the order number in the URL belongs to this user.
     const placed = new URLSearchParams(location.search).get("placed");
     const confirmation = document.getElementById("order-confirmation");
     confirmation.hidden = !orders.some(order => order.number === placed);
     if (!confirmation.hidden) confirmation.textContent = "Order placed successfully! " + placed;
+    // Fill each order card with the quantities and prices saved at checkout.
     orders.forEach(function (order) {
         const card = document.getElementById("order-template").content.cloneNode(true);
         card.querySelector(".order-date").textContent = new Date(order.date).toLocaleDateString("en-IN");

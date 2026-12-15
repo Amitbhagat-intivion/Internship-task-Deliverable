@@ -11,6 +11,7 @@
     <main class="container">
         <h1>Your wishlist</h1>
         <p class="muted" id="wishlist-count">0 saved items</p>
+        <!-- The script shows matching saved products here or reveals the empty message below. -->
         <div class="product-grid" id="wishlist-grid"></div>
         <div class="panel empty" id="empty-wishlist" hidden>
             <h2>Your wishlist is empty</h2>
@@ -22,6 +23,7 @@
         <h3>haat<span>.</span></h3>
         <p>Intern assignment · Sample UI · Data stored in your browser</p>
     </footer>
+    <!-- Moving a saved item to the cart adds one unit and removes the card on success. -->
     <template id="product-template">
         <article class="product-card">
             <div class="product-image">

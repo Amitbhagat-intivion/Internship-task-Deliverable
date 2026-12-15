@@ -5,14 +5,12 @@ const categoryContainer = document.getElementById("categories");
 const topContainer = document.getElementById("top-products");
 const heroImages = document.getElementById("hero-images");
 
-// Get unique categories
-
+// Keep one link per category in the order it first appears in the catalogue.
 const categories = [...new Set(products.map(function (product) {
     return product.category;
 }))];
 
-// Display categories
-
+// Use the first product's image for each link to the filtered product list.
 categoryContainer.innerHTML = "";
 
 categories.forEach(function (category) {
@@ -37,14 +35,12 @@ categories.forEach(function (category) {
     categoryContainer.appendChild(link);
 });
 
-// Get top rated products
-
+// Rank a copy so the original catalogue keeps its featured order.
 const topProducts = [...products].sort(function (a, b) {
     return b.rating - a.rating;
 }).slice(0, 4);
 
-// Display featured products
-
+// Build the four top-rated cards with the same controls as the product list.
 topContainer.innerHTML = "";
 
 topProducts.forEach(function (product) {
@@ -53,8 +49,7 @@ topProducts.forEach(function (product) {
     topContainer.appendChild(card);
 });
 
-// Display hero images
-
+// Reuse the top three product images in the welcome banner.
 heroImages.innerHTML = "";
 
 topProducts.slice(0, 3).forEach(function (product) {

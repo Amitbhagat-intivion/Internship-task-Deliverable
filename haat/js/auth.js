@@ -1,4 +1,5 @@
-// This is simulated frontend authentication, not real server security.
+// This demo checks credentials in the browser. A real store needs server-side authentication.
+// Registration and login use the same hexadecimal SHA-256 digest for comparison.
 export async function hashPassword(pass) {
     const data = new TextEncoder().encode(pass);
     const buffer = await crypto.subtle.digest("SHA-256", data);
@@ -6,6 +7,7 @@ export async function hashPassword(pass) {
     return bytes.map(byte => byte.toString(16).padStart(2, "0")).join("");
 }
 
+// Keep the session in this tab and share the user's last activity time across tabs.
 export function setSession(user) {
     const session = {
         id: user.id,
@@ -17,6 +19,7 @@ export function setSession(user) {
     sessionStorage.setItem("haat_session", JSON.stringify(session));
 }
 
+// A changed logout marker invalidates sessions created before another tab signed out.
 export function getSession() {
     try {
         const session = JSON.parse(sessionStorage.getItem("haat_session"));
@@ -36,6 +39,7 @@ export function clearSession() {
     sessionStorage.removeItem("haat_session");
 }
 
+// Send visitors to login with the requested page, including its filters and fragment.
 export function protectPage() {
     const session = getSession();
     if (!session) {
@@ -47,7 +51,7 @@ export function protectPage() {
     return session;
 }
 
-// Allow only our own store pages as redirect destinations.
+// Check the page name against the store's allowed pages, then keep its query and fragment.
 export function getRedirectPage() {
     const params = new URLSearchParams(location.search);
     const nextPage = params.get("redirect") || params.get("next");
@@ -58,6 +62,7 @@ export function getRedirectPage() {
     return "index.html";
 }
 
+// Skip the login and registration forms when this tab already has a session.
 export function redirectIfLoggedIn() {
     if (getSession()) location.replace("index.html");
 }

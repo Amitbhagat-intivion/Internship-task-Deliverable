@@ -4,6 +4,7 @@ import { findProduct, addToCart, cartQuantity } from "./cart.js";
 import { toggleWishlist } from "./wishlist.js";
 import { money, setText, getRatingStars, showToast, onStoreChange } from "./ui.js";
 
+// A missing or unknown product ID shows a link back to the catalogue.
 const id = Number(new URLSearchParams(location.search).get("id"));
 const product = findProduct(id);
 
@@ -16,6 +17,7 @@ if (!product) {
     showProduct();
 }
 
+// Fill the details and purchase panel from the same catalogue entry.
 function showProduct() {
     setText("breadcrumb-name", product.name);
     setText("product-name", product.name);
@@ -32,7 +34,7 @@ function showProduct() {
     setText("review-count", "Catalogue rating");
     setText("reviews", "Individual reviews are not included in the saved catalogue.");
 
-    // The saved catalogue has one image per product.
+    // Wrap a single image in an array so the gallery can always loop over thumbnails.
     const images = product.images || [product.image];
     const mainImage = document.createElement("img");
     mainImage.src = images[0];
@@ -54,6 +56,7 @@ function showProduct() {
     const addButton = document.getElementById("add-cart");
     const saveButton = document.getElementById("save-wishlist");
 
+    // Limit the selection to stock left after counting the units already in the cart.
     function updateButtons() {
         const user = getSession();
         if (!user) return;
@@ -67,6 +70,7 @@ function showProduct() {
             option.textContent = i;
             quantity.appendChild(option);
         }
+        // Keep the previous selection whenever the remaining stock allows it.
         if (available) quantity.value = Math.min(oldQuantity, available);
         quantity.disabled = available === 0;
         addButton.disabled = available === 0;
@@ -92,5 +96,6 @@ function showProduct() {
         showToast(saved ? "Saved to wishlist." : "Removed from wishlist.");
     });
     updateButtons();
+    // Refresh the controls if the cart or wishlist changes in this or another tab.
     onStoreChange(updateButtons);
 }

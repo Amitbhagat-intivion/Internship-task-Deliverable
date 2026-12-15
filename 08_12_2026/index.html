@@ -8,8 +8,10 @@
 </head>
 <body>
 <main><h1>Users</h1>
+<!-- The script adds cities from the downloaded users and applies both filters to the cards. -->
 <label for="search">Search by name</label><input id="search" placeholder="Search users">
 <label for="city">City</label><select id="city"><option value="All">All cities</option></select>
+<!-- Announce loading, empty results and request failures without moving focus. -->
 <p id="message" role="status"></p>
 <div class="cards" id="users"></div></main>
 <script src="script.js"></script>

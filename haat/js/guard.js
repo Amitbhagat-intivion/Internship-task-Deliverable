@@ -6,6 +6,7 @@ let timer;
 let lastCheck = 0;
 let leaving = false;
 
+// Hide the page and signal other tabs once, even if several events trigger logout.
 function logout(expired = false) {
     if (leaving) return;
     leaving = true;
@@ -16,6 +17,7 @@ function logout(expired = false) {
     location.replace(expired ? "login.html?expired=1" : "login.html");
 }
 
+// Require a signed-in user and end the session after 15 minutes of inactivity.
 function checkSession() {
     if (leaving) return null;
     const session = protectPage();
@@ -33,7 +35,7 @@ function checkSession() {
     return session;
 }
 
-// Check expiry before updating activity, at most once per second.
+// Limit activity updates to once a second and check expiry before resetting the clock.
 function updateActivity() {
     const now = Date.now();
     if (now - lastCheck < 1000) return;
@@ -42,6 +44,7 @@ function updateActivity() {
     if (session) localStorage.setItem("haat_activity_" + session.id, now);
 }
 
+// Keep protected pages hidden until the session is valid and the header is ready.
 const user = checkSession();
 if (user) {
     renderHeader();
@@ -70,7 +73,7 @@ if (user) {
     };
     if (scripts[page]) import(scripts[page]);
 
-    // Image fallback if the remote catalogue image cannot be loaded.
+    // Replace failed images with a local placeholder. Skip it if it also fails to load.
     document.addEventListener("error", function (event) {
         if (event.target.tagName === "IMG" && !event.target.src.endsWith("image-unavailable.svg")) {
             event.target.src = "assets/image-unavailable.svg";
@@ -78,7 +81,7 @@ if (user) {
     }, true);
 }
 
-// The localStorage logout signal is received by every other tab.
+// Follow a logout from another tab and preserve the reason on the login page.
 window.addEventListener("storage", function (event) {
     if (event.key === "haat_logout" && !getSession() && !leaving) {
         leaving = true;
@@ -89,6 +92,7 @@ window.addEventListener("storage", function (event) {
     }
 });
 
+// Refresh counts after local edits or changes to this user's data in another tab.
 window.addEventListener("haat-change", function () {
     const session = getSession();
     if (session && !leaving) renderStats(session);
@@ -100,13 +104,13 @@ window.addEventListener("storage", function (event) {
     if (keys.some(key => event.key === key + session.id)) renderStats(session);
 });
 
-// Hide cached pages and check the current session on return.
+// Hide the page before the browser caches it. Recheck the session before showing it again.
 window.addEventListener("pagehide", function () {
     document.body.hidden = true;
 });
 window.addEventListener("pageshow", function (event) {
     if (!event.persisted) return;
-    // A logged-out page can be restored from browser history.
+    // A page restored from history may still have its old logout flag set.
     leaving = false;
     const session = checkSession();
     document.body.hidden = !session;

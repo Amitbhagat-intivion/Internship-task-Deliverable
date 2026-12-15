@@ -9,6 +9,7 @@ import {
     getOrders
 } from "./storage.js";
 
+// Build the shared navigation and search form before page scripts attach their listeners.
 export function renderHeader() {
     const header = document.getElementById("store-header");
 
@@ -62,6 +63,7 @@ export function renderHeader() {
         currentPage = "index.html";
     }
 
+    // Keep Products highlighted while the user views an individual item.
     if (currentPage === "product.html") {
         currentPage = "products.html";
     }
@@ -77,6 +79,7 @@ export function renderHeader() {
     });
 }
 
+// Fill the header on every store page and use local time for the home page greeting.
 export function renderUser(user) {
     document.getElementById("user-name").textContent = user.name;
 
@@ -105,10 +108,12 @@ export function renderUser(user) {
     }
 }
 
+// Count every unit in the cart badge, including multiple units of the same product.
 export function renderStats(user) {
     const cart = getCart(user.id);
     const count = cart.reduce((total, item) => total + item.quantity, 0);
     setText("cart-count", count);
+    // The home page shows the cart value after coupons and before delivery.
     if (document.getElementById("items-count")) {
         const totals = getCartTotals(user.id);
         setText("items-count", count);
@@ -118,6 +123,7 @@ export function renderStats(user) {
     }
 }
 
+// Clone the page's card template and attach the product ID for later button clicks.
 export function createProductCard(product) {
     const template = document.getElementById("product-template");
 
@@ -174,6 +180,7 @@ export function createProductCard(product) {
     return card;
 }
 
+// Round the stars to the nearest half while keeping the numeric rating beside them.
 export function getRatingStars(rating) {
     rating = Math.min(5, Math.max(0, Number(rating) || 0));
 
@@ -195,7 +202,8 @@ export function getRatingStars(rating) {
 
     return stars + " " + rating;
 }
-// Shared money format for cart, product details and order history.
+
+// Display whole rupees with Indian digit grouping throughout the store.
 export function money(amount) {
     return new Intl.NumberFormat("en-IN", {
         style: "currency", currency: "INR", maximumFractionDigits: 0
@@ -221,6 +229,7 @@ function updateCard(card, product) {
     const wishlistPage = !!document.getElementById("wishlist-grid");
     const addHadFocus = document.activeElement === add;
     const stepperHadFocus = stepper.contains(document.activeElement);
+    // Wishlist cards keep the Move to cart button even when the cart contains this product.
     add.hidden = quantity > 0 && !wishlistPage;
     add.disabled = quantity >= product.stock;
     add.textContent = product.stock === 0 ? "Out of stock" :
@@ -232,7 +241,7 @@ function updateCard(card, product) {
     if (stepperHadFocus && stepper.hidden && !add.disabled) add.focus();
 }
 
-// Listen to changes from this tab and from another tab.
+// Refresh after local edits, this user's changes in other tabs, or a return from history.
 export function onStoreChange(callback) {
     window.addEventListener("haat-change", callback);
     window.addEventListener("storage", function (event) {
@@ -247,7 +256,7 @@ export function onStoreChange(callback) {
     });
 }
 
-// One reusable confirmation dialog, including on the product grid.
+// Reuse the cart's dialog or create one on pages that only have a product grid.
 export function askConfirm(title, message, buttonText, action) {
     let dialog = document.getElementById("confirm-dialog");
     if (!dialog) {
@@ -277,6 +286,7 @@ export function askConfirm(title, message, buttonText, action) {
 }
 
 let toastTimer;
+// Each message replaces the previous timer and offers Undo only when an action is supplied.
 export function showToast(message, undoAction) {
     const toast = document.getElementById("toast");
     if (!toast) return;
@@ -301,6 +311,7 @@ export function showToast(message, undoAction) {
     toastTimer = setTimeout(function () { toast.hidden = true; }, 5000);
 }
 
+// Restore the removed quantity through the normal stock check in case the cart changed.
 export function removeWithUndo(userId, id) {
     const item = removeFromCart(userId, id);
     if (!item) return;
@@ -313,7 +324,7 @@ export function removeWithUndo(userId, id) {
     });
 }
 
-// One click listener for the entire product grid (event delegation).
+// Listen on the grid so product cards added after a search or page change also work.
 export function bindProductGrid(grid, moveToCart = false) {
     grid.addEventListener("click", function (event) {
         const button = event.target.closest("button");
@@ -325,6 +336,7 @@ export function bindProductGrid(grid, moveToCart = false) {
             const saved = toggleWishlist(user.id, id);
             showToast(saved ? "Saved to wishlist." : "Removed from wishlist.");
         } else if (button.classList.contains("add-cart") || button.classList.contains("plus")) {
+            // Keep the item on the wishlist if there is no stock left to add.
             if (addToCart(user.id, id)) {
                 if (moveToCart) removeWishlist(user.id, id);
                 showToast(moveToCart ? "Moved to cart." : "Added to cart.");
@@ -341,6 +353,7 @@ export function bindProductGrid(grid, moveToCart = false) {
             }
         }
     });
+    // Refresh the controls on visible cards without rebuilding the grid.
     onStoreChange(function () {
         grid.querySelectorAll(".product-card").forEach(function (card) {
             const product = products.find(function (product) {

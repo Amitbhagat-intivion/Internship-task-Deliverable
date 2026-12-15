@@ -2,6 +2,7 @@ const form = document.getElementById('leadForm');
 const fields = ['name', 'email', 'phone', 'source', 'status'];
 const message = document.getElementById('message');
 
+// Apply the field's rule, update its error message and return whether it passed.
 function validate(id) {
     const input = document.getElementById(id);
     const value = input.value.trim();
@@ -18,16 +19,19 @@ function validate(id) {
 
 fields.forEach(id => {
     const input = document.getElementById(id);
+    // Clear the previous success message on edits and check the field again on exit.
     input.addEventListener('input', () => { message.textContent = ''; validate(id); });
     input.addEventListener('blur', () => validate(id));
 });
 
 form.addEventListener('submit', event => {
     event.preventDefault();
+    // Check every field so all errors appear together, including on untouched fields.
     let valid = true;
     fields.forEach(id => {
         if (!validate(id)) valid = false;
     });
+    // This exercise ends with validation and a reset. It does not save the lead.
     if (valid) {
         message.textContent = 'Lead form validated successfully';
         form.reset();

@@ -5,6 +5,7 @@ import { createProductCard, bindProductGrid, onStoreChange } from "./ui.js";
 
 const grid = document.getElementById("wishlist-grid");
 
+// Match saved IDs to current products so the wishlist shows up-to-date prices and stock.
 function renderWishlist() {
     const user = getSession();
     if (!user) return;
@@ -23,5 +24,6 @@ function renderWishlist() {
 }
 
 renderWishlist();
+// Enable Move to cart so a successful add also removes the saved item.
 bindProductGrid(grid, true);
 onStoreChange(renderWishlist);

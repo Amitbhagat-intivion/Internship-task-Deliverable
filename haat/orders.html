@@ -10,6 +10,7 @@
     <header id="store-header" class="store-header"></header>
     <main class="container">
         <h1>My orders</h1>
+        <!-- Checkout passes an order number in the URL so this page can confirm the purchase. -->
         <p class="success" id="order-confirmation" role="status" hidden></p>
         <p class="muted" id="order-count">0 orders · newest first</p>
         <div id="orders-list"></div>
@@ -23,6 +24,7 @@
         <h3>haat<span>.</span></h3>
         <p>Intern assignment · Sample UI · Data stored in your browser</p>
     </footer>
+    <!-- Each saved order gets one card with a separate row for each purchased product. -->
     <template id="order-template">
         <article class="order">
             <div class="order-header">

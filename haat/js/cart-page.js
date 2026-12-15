@@ -11,12 +11,14 @@ const couponError = document.getElementById("coupon-error");
 const initialUser = getSession();
 let previousCoupon = initialUser ? getCoupon(initialUser.id) : "";
 
+// Rebuild the item rows and order summary from the signed-in user's saved cart.
 function renderCart() {
     const user = getSession();
     if (!user) return;
     const cart = getCart(user.id);
     const totals = getCartTotals(user.id);
     const count = cart.reduce((total, item) => total + item.quantity, 0);
+    // Remember the active control so keyboard focus can return to it after the redraw.
     const activeButton = document.activeElement;
     const activeRow = activeButton.closest(".cart-item");
     const activeId = activeRow ? activeRow.dataset.id : "";
@@ -55,6 +57,7 @@ function renderCart() {
     const valid = !!code && couponDiscount(code, totals.subtotal) !== null;
     document.getElementById("coupon-applied").hidden = !valid;
     if (valid) setText("coupon-message", code + " applied");
+    // Check the previous coupon to explain when the subtotal falls below its minimum.
     if (previousCoupon && (!valid) && couponDiscount(previousCoupon, totals.subtotal) === null) {
         couponError.textContent = "Coupon removed: minimum order value not met.";
         couponError.hidden = false;
@@ -62,6 +65,7 @@ function renderCart() {
     previousCoupon = code;
 }
 
+// Handle clicks on the list so newly rendered rows also support all cart actions.
 list.addEventListener("click", function (event) {
     const button = event.target.closest("button");
     const row = event.target.closest(".cart-item");
@@ -85,6 +89,7 @@ list.addEventListener("click", function (event) {
     }
 });
 
+// Clearing the cart also clears the coupon, so ask for confirmation first.
 document.getElementById("clear-cart").addEventListener("click", function () {
     const user = getSession();
     if (!user) return;
@@ -95,6 +100,7 @@ document.getElementById("clear-cart").addEventListener("click", function () {
     });
 });
 
+// Normalize the code and check the latest subtotal before saving it.
 document.getElementById("coupon-form").addEventListener("submit", function (event) {
     event.preventDefault();
     const user = getSession();
@@ -118,6 +124,7 @@ document.getElementById("remove-coupon").addEventListener("click", function () {
     saveCoupon(user.id, "");
 });
 
+// Pass the saved order number to the history page so it can show a confirmation.
 document.getElementById("place-order").addEventListener("click", function () {
     const user = getSession();
     if (!user) return;

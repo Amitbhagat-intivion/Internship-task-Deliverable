@@ -16,6 +16,8 @@ button { background: #245a9a; color: white; border: 0; border-radius: 4px; curso
 .invalid { border: 1px solid #b91c1c; }
 @media (max-width: 600px) { main { margin: 0; padding: 12px; } form { grid-template-columns: 1fr; } }
 
+/* Fit as many 210px cards as possible per row and share the remaining space. */
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+/* Allow long email addresses to wrap inside their cards. */
 .user { border: 1px solid #ddd; padding: 12px; overflow-wrap: anywhere; }
 #search, #city { margin-bottom: 12px; }

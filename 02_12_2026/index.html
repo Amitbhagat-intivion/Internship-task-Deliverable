@@ -8,6 +8,7 @@
 </head>
 <body>
 <main><h1>Leads</h1>
+<!-- The browser checks required fields and email format before the script saves a lead. -->
 <form id="leadForm" >
     <div><label for="name">Name</label>
         <input required id="name" name="name" type="text">
@@ -29,6 +30,7 @@
     </div>
     <div><button type="submit">Save Lead</button></div>
 </form>
+<!-- Filtering and sorting rebuild the table body while keeping the column headings in place. -->
 <div class="controls"><label for="filter">Source</label><select id="filter"><option value="All">All</option><option>Website</option><option>Referral</option><option>Email</option></select><button id="sort" type="button">Sort by Name</button></div>
 <div class="table-box"><table ><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Company</th><th>Source</th><th>Status</th><th>Action</th></tr></thead><tbody id="leadRows"></tbody></table></div>
 <p id="empty"></p></main>

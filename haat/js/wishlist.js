@@ -1,6 +1,6 @@
 import { getWishlist, saveWishlist } from "./storage.js";
 
-// The wishlist stores only product IDs, not full product objects.
+// Toggle a product ID and return its new saved state for the heart button.
 export function toggleWishlist(userId, productId) {
     const wishlist = getWishlist(userId);
     if (wishlist.includes(productId)) {
@@ -19,6 +19,7 @@ export function removeWishlist(userId, productId) {
     saveWishlist(userId, wishlist);
 }
 
+// Moving a cart item here twice should leave only one copy on the wishlist.
 export function addWishlist(userId, productId) {
     const wishlist = getWishlist(userId);
     if (!wishlist.includes(productId)) {

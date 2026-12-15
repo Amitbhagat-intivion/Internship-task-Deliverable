@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body hidden>
+    <!-- The session check in guard.js runs before the header is filled and the page is shown. -->
     <header id="store-header" class="store-header"></header>
     <main>
       <section class="hero">
@@ -23,6 +24,7 @@
         <div class="hero-images" id="hero-images"></div>
       </section>
       <div class="container">
+        <!-- The store updates these account totals when shopping data changes in any tab. -->
         <section class="stats">
           <div class="panel">
             <h3 id="items-count">0</h3>
@@ -44,6 +46,7 @@
           <h2>Shop by category</h2>
           <a href="products.html">See all products</a>
         </div>
+        <!-- home.js replaces these links with the categories and images from the catalogue. -->
         <div class="categories" id="categories">
           <a href="products.html?category=smartphones">Smartphones</a>
           <a href="products.html?category=laptops">Laptops</a>
@@ -63,6 +66,7 @@
       <h3>haat<span>.</span></h3>
       <p>Intern assignment · Sample UI · Data stored in your browser</p>
     </footer>
+    <!-- Each top-rated product gets a copy of this card with its own cart and wishlist controls. -->
     <template id="product-template">
       <article class="product-card">
         <div class="product-image">

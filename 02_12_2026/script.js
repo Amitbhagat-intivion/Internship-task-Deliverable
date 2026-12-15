@@ -2,6 +2,8 @@ const form = document.getElementById('leadForm');
 const rows = document.getElementById('leadRows');
 const filter = document.getElementById('filter');
 const sort = document.getElementById('sort');
+
+// Load saved leads on return visits and use the sample records on the first visit.
 const saved = localStorage.getItem('leads');
 let leads = saved ? JSON.parse(saved) : [
     {
@@ -47,10 +49,12 @@ let leads = saved ? JSON.parse(saved) : [
 ];
 let ascending = true;
 
+// Save the complete list so a source filter never discards hidden rows.
 function saveLeads() {
     localStorage.setItem('leads', JSON.stringify(leads));
 }
 
+// Rebuild the table for the selected source and show a message if nothing matches.
 function showLeads() {
     rows.innerHTML = '';
     const list = leads.filter(lead => filter.value === 'All' || lead.source === filter.value);
@@ -67,6 +71,7 @@ function showLeads() {
         const button = document.createElement('button');
         button.textContent = 'Delete';
         button.classList.add('delete');
+        // The ID stays with the lead even when sorting changes its row position.
         button.dataset.id = lead.id;
         td.appendChild(button);
         tr.appendChild(td);
@@ -74,6 +79,7 @@ function showLeads() {
     });
 }
 
+// Save the new lead and reset the filter so the added row is visible.
 form.addEventListener('submit', event => {
     event.preventDefault();
     const lead = {
@@ -93,6 +99,7 @@ form.addEventListener('submit', event => {
     showLeads();
 });
 
+// One listener on the table body handles Delete clicks even after rows are rebuilt.
 rows.addEventListener('click', event => {
     if (event.target.classList.contains('delete')) {
         const id = Number(event.target.dataset.id);
@@ -103,6 +110,8 @@ rows.addEventListener('click', event => {
 });
 
 filter.addEventListener('change', showLeads);
+
+// Save the new order and label the button with the direction of the next sort.
 sort.addEventListener('click', () => {
     leads.sort((a, b) => ascending ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name));
     sort.textContent = ascending ? 'Sort Z-A' : 'Sort A-Z';

@@ -23,10 +23,12 @@
                 Welcome back. Sign in to see your cart.
             </p>
 
+            <!-- Both inputs point to this alert for sign-in errors, session expiry and the retry countdown. -->
             <p class="error" id="login-error" role="alert" hidden></p>
 
             <p class="success" id="login-success" role="status" hidden></p>
 
+            <!-- The login script handles validation and sends the user back to the requested page. -->
             <form id="login-form" novalidate>
 
                 <label for="email">Email address</label>

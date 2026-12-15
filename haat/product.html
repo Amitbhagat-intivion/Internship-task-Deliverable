@@ -10,6 +10,7 @@
     <header id="store-header" class="store-header"></header>
     <main class="container">
         <p class="breadcrumb"><a href="index.html">Home</a> / <a href="products.html">Products</a> / <span id="breadcrumb-name">Product</span></p>
+        <!-- An unknown product ID hides the detail and review sections and reveals this message. -->
         <p class="panel" id="not-found" hidden>Product not found. <a href="products.html">Browse products</a></p>
         <div class="detail" id="product-detail">
             <div class="gallery">
@@ -29,6 +30,7 @@
                 <p>Delivery: 2–4 days · free on ₹999+</p>
                 <p>Returns: 7-day easy return</p>
             </div>
+            <!-- The quantity options account for units already in the cart. -->
             <div class="panel buy-box">
                 <h2 id="buy-price"></h2>
                 <p class="stock" id="stock"></p>
@@ -48,6 +50,7 @@
         <h3>haat<span>.</span></h3>
         <p>Intern assignment · Sample UI · Data stored in your browser</p>
     </footer>
+    <!-- Reserved for individual reviews. The current catalogue supplies only an overall rating. -->
     <template id="review-template">
         <article class="panel review"><strong class="review-name"></strong> <span class="rating"></span><p class="review-text"></p><small class="review-date"></small></article>
     </template>

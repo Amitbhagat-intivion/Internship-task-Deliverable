@@ -1,3 +1,5 @@
+// The catalogue uses numeric IDs to link products to cart and wishlist entries.
+// Compare the selling price with the MRP to show the discount. Both are in rupees.
 export const products = [
     {
         "id": 121,

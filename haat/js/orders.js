@@ -1,11 +1,12 @@
 import { getCart, saveCart, getOrders, saveOrders, getCoupon, saveCoupon } from "./storage.js";
 import { findProduct, getCartTotals, checkCoupon } from "./cart.js";
 
+// Return null if the cart is empty or any item fails the final stock check.
 export function placeOrder(userId) {
     const cart = getCart(userId);
     if (!cart.length) return null;
 
-    // Save a copy of the price and name at the time of purchase.
+    // Copy product details so later catalogue changes leave past orders intact.
     const items = [];
     for (const item of cart) {
         const product = findProduct(item.productId);
@@ -19,6 +20,7 @@ export function placeOrder(userId) {
         });
     }
 
+    // Recheck the discount before recording the final amount.
     checkCoupon(userId);
     const totals = getCartTotals(userId);
     const order = {
@@ -31,6 +33,7 @@ export function placeOrder(userId) {
         delivery: totals.delivery,
         total: totals.total
     };
+    // Save the newest order first, then clear the cart and its coupon.
     const orders = getOrders(userId);
     orders.unshift(order);
     saveOrders(userId, orders);

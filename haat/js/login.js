@@ -12,6 +12,7 @@ const loginButton = form.querySelector(".login-btn");
 const showPassword = document.getElementById("show-password");
 const redirect = getRedirectPage();
 
+// Keep the requested store page if the visitor needs to register before signing in.
 if (redirect !== "index.html") {
     document.querySelector(".register a").href = "register.html?redirect=" + encodeURIComponent(redirect);
 }
@@ -21,7 +22,7 @@ function showError(message) {
 }
 if (new URLSearchParams(location.search).get("expired") === "1") showError("Your session expired");
 
-// Login attempt settings. Easy to change during a code walkthrough.
+// Keep failed attempts and the lock deadline across reloads of this tab.
 const MAX_ATTEMPTS = 3;
 const LOCK_SECONDS = 30;
 let failedAttempts = Number(sessionStorage.getItem("haat_login_attempts")) || 0;
@@ -35,6 +36,7 @@ function resetAttempts() {
     sessionStorage.removeItem("haat_login_locked_until");
 }
 
+// Calculate time left from the deadline because background tabs can delay timer ticks.
 function updateCountdown() {
     const seconds = Math.ceil((lockUntil - Date.now()) / 1000);
     if (seconds <= 0) {
@@ -56,6 +58,7 @@ function startCountdown() {
     updateCountdown();
 }
 
+// Count failed credential checks and start a temporary lock at the attempt limit.
 function handleFailedLogin() {
     failedAttempts++;
     sessionStorage.setItem("haat_login_attempts", failedAttempts);
@@ -68,6 +71,7 @@ function handleFailedLogin() {
 }
 if (lockUntil > 0) startCountdown();
 
+// Compare the submitted password hash with the saved account before starting a session.
 form.addEventListener("submit", async function (event) {
     event.preventDefault();
     if (loginButton.disabled) return;
@@ -91,6 +95,7 @@ form.addEventListener("submit", async function (event) {
     } catch (error) {
         showError("Could not sign in. Please try again.");
     } finally {
+        // During a lock, only the countdown should enable the button again.
         if (lockUntil === 0) loginButton.disabled = false;
     }
 });

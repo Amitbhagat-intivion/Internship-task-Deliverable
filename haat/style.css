@@ -14,6 +14,7 @@ body {
   font-size: 15px;
 }
 
+/* Let short pages fill the viewport so the footer stays at the bottom. */
 main {
   flex: 1;
 }
@@ -44,6 +45,7 @@ button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
+/* Keep hidden controls out of the layout even when a component sets display to flex or grid. */
 [hidden] {
   display: none !important;
 }
@@ -99,6 +101,7 @@ select {
   width: 100%;
   margin-bottom: 16px;
 }
+/* Give the password field and its Show button a single border for validation. */
 .password-box {
   display: flex;
   border: 1px solid #ccc;
@@ -227,6 +230,7 @@ footer {
 .outline:hover {
   border-color: #f5a43b;
 }
+/* Keep navigation labels on one line and scroll the bar when links no longer fit. */
 nav {
   background: #205742;
   padding: 0 5%;
@@ -443,6 +447,7 @@ footer p {
 .heart.active {
   color: #b53b32;
 }
+/* Stretch shorter descriptions so prices and controls line up across a row of cards. */
 .description {
   flex: 1;
 }
@@ -489,6 +494,7 @@ del {
   gap: 8px;
   margin: 20px 0;
 }
+/* Keep cart and wishlist messages visible near the bottom while the user scrolls. */
 .toast {
   position: fixed;
   bottom: 20px;
@@ -587,6 +593,7 @@ del {
   font-size: 13px;
   color: #666;
 }
+/* Cart rows and past purchases share the same image, details and total layout. */
 .cart-item {
   display: flex;
   align-items: flex-start;
@@ -693,14 +700,13 @@ dialog p {
 
 
 
-/* js error */
-
+/* Form validation applies this class to fields that need correction. */
 .invalid {
   border: 1px solid #b53b32;
   margin-bottom: 5px;
 }
 
-/* Responsive layout */
+/* On smaller screens, move search to its own row and stack the detail and cart panels. */
 @media (max-width: 768px) {
   .header-row {
     flex-wrap: wrap;
@@ -771,6 +777,7 @@ dialog p {
     flex-wrap: wrap;
   }
 }
+/* Clip a two-colour gradient to one star to show a half-point rating. */
 .half-star {
     background: linear-gradient(
         to right,
@@ -781,7 +788,7 @@ dialog p {
     background-clip: text;
     color: transparent;
 }
-/* Keep keyboard focus visible and the layout usable on small screens. */
+/* Make keyboard focus visible on links, buttons and form fields. */
 :focus-visible {
   outline: 3px solid #d88b24;
   outline-offset: 2px;
