@@ -27,10 +27,19 @@ export function setSession(user) {
     const session = {
         id: user.id,
         name: user.name,
-        email: user.email
+        email: user.email,
+        logoutVersion: localStorage.getItem("haat_logout")
     };
 
-    sessionStorage.setItem("haat_session", JSON.stringify(session));
+    localStorage.setItem(
+        "haat_activity_" + user.id,
+        Date.now()
+    );
+
+    sessionStorage.setItem(
+        "haat_session",
+        JSON.stringify(session)
+    );
 
 }
 
@@ -47,7 +56,8 @@ export function getSession() {
 
         if (session && typeof session.id === "string" &&
             session.id && typeof session.name === "string" &&
-            typeof session.email === "string") {
+            typeof session.email === "string" &&
+            session.logoutVersion === localStorage.getItem("haat_logout")) {
 
             return session;
 
@@ -64,7 +74,6 @@ export function getSession() {
     return null;
 
 }
-
 
 // Remove current session
 

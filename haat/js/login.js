@@ -8,21 +8,16 @@ import {
     getRedirectPage
 } from "./auth.js";
 
-
 redirectIfLoggedIn();
 
 window.addEventListener("pageshow", function (event) {
-
     if (event.persisted) {
-
         redirectIfLoggedIn();
-
     }
-
 });
 
 
-// Select HTML elements
+// Select elements
 
 const form = document.getElementById("login-form");
 
@@ -35,6 +30,120 @@ const loginSuccess = document.getElementById("login-success");
 const showPassword = document.getElementById("show-password");
 
 const loginButton = form.querySelector(".login-btn");
+
+
+// Login attempt settings
+
+const MAX_ATTEMPTS = 3;
+const LOCK_SECONDS = 30;
+
+let failedAttempts = Number(
+    sessionStorage.getItem("haat_login_attempts")
+) || 0;
+
+let lockUntil = Number(
+    sessionStorage.getItem("haat_login_locked_until")
+) || 0;
+
+let timer;
+
+
+// Reset login attempts
+
+function resetAttempts() {
+
+    failedAttempts = 0;
+    lockUntil = 0;
+
+    sessionStorage.removeItem("haat_login_attempts");
+    sessionStorage.removeItem("haat_login_locked_until");
+
+}
+
+
+// Update countdown
+
+function updateCountdown() {
+
+    const seconds = Math.ceil((lockUntil - Date.now()) / 1000);
+
+    if (seconds <= 0) {
+
+        clearInterval(timer);
+
+        resetAttempts();
+
+        loginButton.disabled = false;
+        loginButton.textContent = "Sign in";
+
+        loginError.hidden = true;
+
+        return;
+
+    }
+
+    loginButton.disabled = true;
+
+    loginButton.textContent = "Try again in " + seconds + "s";
+
+    loginError.textContent =
+        "Too many failed attempts. Try again in " + seconds + " seconds.";
+
+    loginError.hidden = false;
+
+}
+
+
+// Start countdown
+
+function startCountdown() {
+
+    clearInterval(timer);
+
+    timer = setInterval(updateCountdown, 1000);
+
+    updateCountdown();
+
+}
+
+
+// Handle failed login
+
+function handleFailedLogin() {
+
+    failedAttempts++;
+
+    sessionStorage.setItem(
+        "haat_login_attempts",
+        failedAttempts
+    );
+
+    loginError.textContent = "Invalid email or password";
+    loginError.hidden = false;
+
+    if (failedAttempts >= MAX_ATTEMPTS) {
+
+        lockUntil = Date.now() + LOCK_SECONDS * 1000;
+
+        sessionStorage.setItem(
+            "haat_login_locked_until",
+            lockUntil
+        );
+
+        startCountdown();
+
+    }
+
+}
+
+
+// Restore countdown after refresh
+
+if (lockUntil > 0) {
+
+    startCountdown();
+
+}
 
 
 // Login form submission
@@ -52,9 +161,6 @@ form.addEventListener("submit", async function (e) {
 
     const enteredEmail = email.value.trim().toLowerCase();
     const enteredPassword = password.value;
-
-
-    // Empty field validation
 
     if (enteredEmail === "" || enteredPassword === "") {
 
@@ -77,47 +183,37 @@ form.addEventListener("submit", async function (e) {
 
         });
 
-
-        // Check user
+        // Incorrect email
 
         if (!user) {
 
-            loginError.textContent = "Invalid email or password";
-            loginError.hidden = false;
+            handleFailedLogin();
 
             return;
 
         }
-
-
-        // Hash entered password
 
         const enteredHash = await hashPassword(enteredPassword);
 
-
-        // Compare passwords
+        // Incorrect password
 
         if (enteredHash !== user.passwordHash) {
 
-            loginError.textContent = "Invalid email or password";
-            loginError.hidden = false;
+            handleFailedLogin();
 
             return;
 
         }
 
+        // Successful login
 
-        // Create session
+        resetAttempts();
 
         setSession(user);
-
-
-        // Redirect to originally requested page
 
         const redirectPage = getRedirectPage();
 
         window.location.replace(redirectPage);
-
 
     } catch (error) {
 
@@ -128,7 +224,11 @@ form.addEventListener("submit", async function (e) {
 
     } finally {
 
-        loginButton.disabled = false;
+        if (lockUntil === 0) {
+
+            loginButton.disabled = false;
+
+        }
 
     }
 
@@ -152,3 +252,14 @@ showPassword.addEventListener("click", function () {
     }
 
 });
+
+
+const params = new URLSearchParams(window.location.search);
+
+if (params.get("expired") === "1") {
+
+    loginError.textContent = "Your session expired";
+
+    loginError.hidden = false;
+
+}
