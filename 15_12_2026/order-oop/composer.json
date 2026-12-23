@@ -1,0 +1,14 @@
+{
+    "name": "foundations/order-oop",
+    "description": "W03-T2: Core PHP OOP Order Model",
+    "type": "project",
+    "require": {
+        "php": "^8.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    }
+}
+
